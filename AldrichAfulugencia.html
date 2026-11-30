@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting to Know Me: My Personal Website</title>
+  <script>document.documentElement.classList.add("js");</script>
+
+<style>
+:root {
+  --bg: #f1f1f1; --card: #ffffff; --text: #222; --muted: #666;
+  --nav: #333; --accent: #1a73e8; --accent2: #7c4dff; --footer: #ddd; --img: #aaa;
+}
+html[data-theme="dark"] {
+  --bg: #14161c; --card: #1f232d; --text: #eceff4; --muted: #a0a8b8;
+  --nav: #0b0d12; --accent: #6ea8ff; --accent2: #b39dff; --footer: #1f232d; --img: #3a4150;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  font-family: Arial;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .4s, color .4s;
+}
+
+/* Scroll progress bar */
+#progress {
+  position: fixed; top: 0; left: 0; height: 4px; width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2)); z-index: 30;
+}
+
+/* Header with animated gradient */
+.header {
+  padding: 30px; text-align: center; color: #fff;
+  background: linear-gradient(120deg, #1a73e8, #7c4dff, #e91e8c, #1a73e8);
+  background-size: 300% 300%;
+  animation: flow 12s ease infinite;
+}
+@keyframes flow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.header h1 { font-size: 50px; margin: 0 0 10px; }
+.header p { margin: 4px 0; min-height: 1.4em; }
+.cursor { border-right: 2px solid #fff; animation: blink .8s steps(1) infinite; }
+@keyframes blink { 50% { border-color: transparent; } }
+#clock { font-size: 14px; opacity: .9; }
+
+/* Sticky top navigation */
+.topnav {
+  position: sticky; top: 0; z-index: 20;
+  background-color: var(--nav);
+  display: flex; flex-wrap: wrap; align-items: center;
+}
+.topnav a {
+  display: block; color: #f2f2f2; text-align: center;
+  padding: 14px 16px; text-decoration: none;
+  border-bottom: 3px solid transparent; transition: background .25s, border-color .25s, color .25s;
+}
+.topnav a:hover { background-color: #ddd; color: black; }
+.topnav a.active { border-bottom-color: var(--accent); background: rgba(255,255,255,.12); }
+.topnav .spacer { flex: 1; }
+.topnav button { margin: 0 8px; }
+#menuBtn { display: none; }
+
+/* Columns */
+.leftcolumn { float: left; width: 75%; }
+.rightcolumn { float: left; width: 25%; padding-left: 20px; }
+
+.fakeimg { background-color: var(--img); color: #fff; width: 100%; padding: 20px; }
+img { max-width: 100%; height: auto; }
+
+/* Cards with scroll-reveal and hover lift */
+.card {
+  background-color: var(--card); padding: 20px; margin-top: 20px;
+  border-left: 5px solid var(--accent);
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  transition: transform .3s, box-shadow .3s, background .4s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0,0,0,.18); }
+.card h5 { color: var(--muted); margin: 4px 0 12px; }
+.card ul { padding-left: 20px; line-height: 1.6; }
+.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s, box-shadow .3s, background .4s; }
+.js .reveal.show { opacity: 1; transform: none; }
+.js .reveal.show:hover { transform: translateY(-4px); }
+
+.row:after { content: ""; display: table; clear: both; }
+.footer { padding: 20px; text-align: center; background: var(--footer); margin-top: 20px; }
+a { color: var(--accent); }
+
+/* Buttons */
+button {
+  background: #333; color: #f2f2f2; border: 0; padding: 10px 16px; border-radius: 4px;
+  font-size: 15px; cursor: pointer; margin-top: 8px; transition: transform .15s, background .2s;
+}
+button:hover { background: var(--accent); }
+button:active { transform: scale(.95); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Flip cards (family) */
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.flip { perspective: 800px; background: none; padding: 0; height: 170px; margin: 0; }
+.flip:hover { background: none; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 12px; text-align: center; border-radius: 6px; color: #fff;
+}
+.flip-front { background: linear-gradient(135deg, var(--accent), var(--accent2)); font-size: 18px; font-weight: bold; }
+.flip-back { background: #333; transform: rotateY(180deg); font-size: 14px; }
+
+/* Slider with fade and dots */
+.slide { display: none; }
+.slide.active { display: block; animation: fade .7s; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.slide .fakeimg { height: 220px; display: flex; align-items: center; justify-content: center; }
+.slide p { margin: 8px 0 0; font-style: italic; }
+.slider-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.dots { display: flex; gap: 6px; margin-left: 8px; }
+.dot { width: 12px; height: 12px; padding: 0; margin: 0; border-radius: 50%; background: #bbb; }
+.dot.on { background: var(--accent); }
+
+/* Tabs (hobbies) */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { background: #bbb; color: #222; }
+.tabs button.on { background: var(--accent); color: #fff; }
+.panel { display: none; padding: 12px 0; animation: fade .5s; }
+.panel.on { display: block; }
+
+/* Progress / skill bars */
+.bar { background: #ccc; border-radius: 20px; height: 18px; overflow: hidden; margin: 6px 0 14px; }
+.bar > span {
+  display: block; height: 100%; width: 0; color: #fff; font-size: 12px; line-height: 18px; padding-left: 8px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1.4s ease;
+}
+.goal { display: block; padding: 6px 0; cursor: pointer; }
+.goal input { margin-right: 8px; transform: scale(1.3); }
+.goal input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+/* Forms and game */
+input[type=text], input[type=number], textarea {
+  padding: 9px; font-size: 15px; border: 1px solid #999; border-radius: 4px; width: 100%;
+  background: var(--card); color: var(--text); margin-top: 6px;
+}
+#guessInput { width: 110px; }
+#guessMsg, #formMsg { font-weight: bold; min-height: 1.4em; }
+#guestList { list-style: none; padding: 0; }
+#guestList li { background: var(--bg); padding: 10px; margin-top: 8px; border-radius: 4px; animation: fade .5s; }
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* Pop-up */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); align-items: center; justify-content: center; padding: 20px; z-index: 40; }
+.modal.open { display: flex; }
+.modal-box { background: var(--card); padding: 24px; max-width: 420px; width: 100%; animation: pop .3s; }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Back to top */
+#toTop { position: fixed; right: 18px; bottom: 18px; border-radius: 50%; width: 46px; height: 46px; padding: 0; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 25; }
+#toTop.show { opacity: 1; pointer-events: auto; }
+
+/* Responsive: columns stack under 800px */
+@media screen and (max-width: 800px) {
+  .leftcolumn, .rightcolumn { width: 100%; padding: 0; }
+  .header h1 { font-size: 34px; }
+}
+/* Responsive: collapsible menu under 600px */
+@media screen and (max-width: 600px) {
+  #menuBtn { display: block; }
+  .topnav a { display: none; width: 100%; }
+  .topnav.open a { display: block; }
+  .topnav .spacer { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ===== Extra design: surroundings ===== */
+:root { --dot: rgba(0,0,0,.09); }
+html[data-theme="dark"] { --dot: rgba(255,255,255,.07); }
+body { background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px); background-size: 24px 24px; }
+
+/* Gradient frame around the whole screen */
+body::before {
+  content: ""; position: fixed; inset: 0; border: 6px solid transparent; pointer-events: none; z-index: 50;
+  border-image: linear-gradient(135deg, var(--accent), var(--accent2), #e91e8c, #ffb300) 1;
+}
+
+/* Floating shapes behind everything */
+.bg-shapes span { position: fixed; z-index: -1; opacity: .16; animation: drift 20s ease-in-out infinite; pointer-events: none; }
+.bg-shapes span:nth-child(1) { width: 220px; height: 220px; border-radius: 50%; background: var(--accent); top: 12%; left: -70px; }
+.bg-shapes span:nth-child(2) { width: 140px; height: 140px; background: var(--accent2); top: 55%; right: -30px; transform: rotate(20deg); border-radius: 30%; animation-delay: -5s; }
+.bg-shapes span:nth-child(3) { width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 104px solid #e91e8c; bottom: 6%; left: 8%; animation-delay: -9s; }
+.bg-shapes span:nth-child(4) { width: 90px; height: 90px; border: 10px solid #ffb300; border-radius: 50%; top: 30%; right: 12%; animation-delay: -13s; }
+.bg-shapes span:nth-child(5) { width: 70px; height: 70px; background: #00c853; top: 78%; right: 30%; border-radius: 20%; animation-delay: -2s; }
+@keyframes drift { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 30px -50px; rotate: 90deg; } }
+
+/* Cursor glow and effects */
+#glow { position: fixed; z-index: -1; width: 340px; height: 340px; left: 0; top: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(124,77,255,.22), transparent 65%); transition: opacity .4s; }
+.bit { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 60; }
+.spark { position: fixed; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; z-index: 60; background: var(--accent2); }
+
+/* Header wave */
+.header { position: relative; overflow: hidden; padding-bottom: 70px; border-radius: 0 0 10px 10px; }
+.header .wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 50px; fill: var(--bg); }
+.header h1 { text-shadow: 0 4px 14px rgba(0,0,0,.3); letter-spacing: 1px; }
+
+/* Cards: accents, heading underline, corner circle */
+.card { position: relative; overflow: hidden; }
+.card::after { content: ""; position: absolute; top: -34px; right: -34px; width: 90px; height: 90px; border-radius: 50%; background: var(--accent); opacity: .13; transition: transform .5s; pointer-events: none; }
+.card:hover::after { transform: scale(2.6); }
+.leftcolumn .card:nth-child(3n+2) { border-left-color: var(--accent2); }
+.leftcolumn .card:nth-child(3n) { border-left-color: #e91e8c; }
+.card h2::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .4s; }
+.card:hover h2::after { width: 150px; }
+
+/* Footer */
+.footer { margin-top: 40px; border-top: 5px solid var(--accent); border-radius: 0 0 24px 24px; }
+
+/* Swatches */
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch { width: 34px; height: 34px; padding: 0; margin: 0; border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px #999; }
+.swatch:hover { transform: scale(1.2); }
+
+/* Countdown */
+.count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+.count div { background: var(--bg); border-radius: 6px; padding: 8px 2px; font-size: 12px; color: var(--muted); }
+.count b { display: block; font-size: 22px; color: var(--accent); }
+
+/* Accordion */
+details { background: var(--bg); border-radius: 6px; margin-top: 8px; overflow: hidden; }
+summary { padding: 12px 14px; cursor: pointer; font-weight: bold; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 14px; font-size: 20px; transition: transform .3s; }
+details[open] summary::after { transform: rotate(135deg); }
+details p { margin: 0; padding: 0 14px 14px; animation: fade .5s; }
+
+#funText { font-style: italic; min-height: 3em; }
+@media screen and (max-width: 600px) { body::before { border-width: 3px; } }
+
+/* ===== CSS How-To: slideshow, lightbox, games ===== */
+#slider { position: relative; }
+.slide { position: relative; }
+.slide img { width: 100%; height: 260px; object-fit: cover; display: block; cursor: zoom-in; }
+.numtext { position: absolute; top: 0; left: 0; background: rgba(0,0,0,.6); color: #fff; padding: 6px 12px; font-size: 13px; z-index: 2; }
+.arrow { position: absolute; top: 105px; margin: 0; padding: 14px 14px; background: rgba(0,0,0,.45); color: #fff; z-index: 2; }
+.a-prev { left: 0; border-radius: 0 4px 4px 0; }
+.a-next { right: 0; border-radius: 4px 0 0 4px; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.gallery img { width: 100%; height: 110px; object-fit: cover; border-radius: 4px; cursor: zoom-in; transition: transform .3s, filter .3s; }
+.gallery img:hover { transform: scale(1.06); filter: brightness(1.12); }
+
+.lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 45; align-items: center; justify-content: center; }
+.lightbox.open { display: flex; animation: fade .3s; }
+.lightbox figure { margin: 0; max-width: 84vw; text-align: center; color: #fff; }
+.lightbox img { max-width: 100%; max-height: 78vh; border-radius: 4px; }
+.lightbox figcaption { margin-top: 10px; }
+.lb-close, .lb-arrow { position: absolute; background: rgba(255,255,255,.15); color: #fff; margin: 0; font-size: 26px; }
+.lb-close { top: 16px; right: 20px; }
+.lb-arrow { top: 50%; transform: translateY(-50%); }
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+
+.rank { line-height: 1.7; padding-left: 22px; }
+.gtabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.gtabs button { background: #bbb; color: #222; }
+.gtabs button.on { background: var(--accent); color: #fff; }
+.gpanel { display: none; padding: 12px 0; animation: fade .5s; }
+.gpanel.on { display: block; }
+.gmsg { font-weight: bold; min-height: 1.4em; }
+.cell { height: 64px; margin: 0; padding: 0; font-size: 28px; background: var(--accent); color: #fff; }
+.memory { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 340px; }
+.mem.up, .mem.done { background: var(--card); color: var(--accent); box-shadow: inset 0 0 0 3px var(--accent); }
+.mem.done { background: #c8f7d4; color: #0a7a2f; }
+.ttt { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; }
+.ttt .cell { height: 84px; font-size: 40px; background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+.ttt .cell:hover { background: var(--accent); color: #fff; }
+
+/* ===== Taller images + nicer background ===== */
+:root { --bg: #eef2fb; }
+html[data-theme="dark"] { --bg: #10131a; }
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 4%, rgba(26,115,232,.28), transparent 42%),
+    radial-gradient(circle at 92% 16%, rgba(124,77,255,.26), transparent 42%),
+    radial-gradient(circle at 15% 92%, rgba(233,30,140,.20), transparent 42%),
+    radial-gradient(circle at 88% 88%, rgba(255,179,0,.22), transparent 42%),
+    radial-gradient(var(--dot) 1.4px, transparent 1.4px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+  background-attachment: fixed, fixed, fixed, fixed, scroll;
+}
+
+/* Slideshow: taller, and the whole photo is shown (no cropping) */
+#slider { --sh: clamp(300px, 50vw, 540px); }
+.slide img { height: var(--sh); object-fit: contain; background: linear-gradient(135deg, #0d1117, #1b2333); border-radius: 6px; }
+.arrow { top: calc(var(--sh) / 2 - 26px); padding: 16px 16px; font-size: 20px; }
+.slide p { font-size: 17px; margin-top: 12px; }
+
+/* Gallery: bigger thumbnails */
+.gallery { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.gallery img { height: auto; aspect-ratio: 4 / 3; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+
+/* Roomier cards and boxes */
+.card { padding: 26px; }
+.flip { height: 230px; }
+.memory { max-width: 420px; }
+.cell { height: 80px; }
+
+/* Family photo cards */
+.flip { height: 300px; }
+.flip-front { padding: 0; overflow: hidden; }
+.flip-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.flip-front span { position: relative; margin-top: auto; width: 100%; padding: 10px 8px; font-size: 16px; background: rgba(0,0,0,.55); }
+
+.flip-front img { object-position: center 20%; }
+
+.flip-back { font-size: 15px; line-height: 1.5; padding: 16px; }
+
+/* Photos */
+.pic { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; margin: 12px 0; border-radius: 8px;
+  background: linear-gradient(135deg, #0d1117, #1b2333); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.pic.side { max-height: 340px; }
+.pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 12px 0; }
+.pics .pic { margin: 0; }
+
+/* ===== Animated dark blue background ===== */
+html { background: #020617; }
+body { background: none !important; }
+.bg-anim {
+  position: fixed; inset: 0; z-index: -2; overflow: hidden;
+  background:
+    radial-gradient(rgba(150,190,255,.10) 1.2px, transparent 1.2px),
+    linear-gradient(-45deg, #020617, #06153a, #0a2a6b, #04102e, #0b1f5c);
+  background-size: 28px 28px, 400% 400%;
+  animation: bgshift 22s ease-in-out infinite;
+}
+@keyframes bgshift {
+  0%   { background-position: 0 0, 0% 50%; }
+  50%  { background-position: 0 0, 100% 50%; }
+  100% { background-position: 0 0, 0% 50%; }
+}
+.bg-anim::before, .bg-anim::after { content: ""; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(70px); }
+.bg-anim::before { background: radial-gradient(circle, #0a63ff, transparent 60%); top: -20vmax; left: -15vmax; opacity: .45; animation: orb1 26s ease-in-out infinite; }
+.bg-anim::after { background: radial-gradient(circle, #00c6ff, transparent 60%); bottom: -25vmax; right: -20vmax; opacity: .30; animation: orb2 30s ease-in-out infinite; }
+@keyframes orb1 { 50% { transform: translate(35vmax, 25vmax) scale(1.2); } }
+@keyframes orb2 { 50% { transform: translate(-30vmax, -20vmax) scale(1.15); } }
+
+/* ===== Glowing borders ===== */
+body::before {
+  border-image: linear-gradient(135deg, #00c6ff, #0072ff, #7c4dff, #00e5ff) 1;
+  box-shadow: inset 0 0 28px rgba(0,140,255,.55);
+  animation: glowhue 10s ease-in-out infinite;
+}
+@keyframes glowhue { 0%, 100% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(40deg); } }
+
+.header .wave { fill: var(--nav); }
+.topnav { border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, #00c6ff, #7c4dff, #00c6ff) 1; box-shadow: 0 6px 20px rgba(0,100,255,.35); }
+
+.card {
+  border-width: 0 0 0 5px; border-style: solid;
+  border-image: linear-gradient(180deg, var(--accent), var(--accent2), #00c6ff) 1;
+  box-shadow: 0 0 0 1px rgba(120,170,255,.28), 0 10px 26px rgba(0,0,0,.45);
+}
+.card:hover { box-shadow: 0 0 0 1px rgba(120,190,255,.7), 0 0 28px rgba(0,140,255,.55), 0 14px 30px rgba(0,0,0,.5); }
+
+.pic, .gallery img, .slide img, .lightbox img {
+  border: 2px solid rgba(110,168,255,.65);
+  box-shadow: 0 0 18px rgba(0,120,255,.35);
+}
+.footer { border-top: 5px solid transparent; border-image: linear-gradient(90deg, #00c6ff, #7c4dff, #00c6ff) 1; }
+
+/* ===== Light blue cards (no pure white) ===== */
+:root { --card: #e2ecff; --bg: #c9dcff; --footer: #cddcf7; --muted: #46567a; --text: #14213d; }
+html:not([data-theme="dark"]) .card {
+  background-image: linear-gradient(160deg, rgba(255,255,255,.28), rgba(110,160,255,.22));
+}
+html:not([data-theme="dark"]) .modal-box { background: #dbe8ff; }
+.footer { color: var(--text); }
+
+/* ===== Richer blue cards (clearly colored, not near-white) ===== */
+:root { --card: #adc9ff; --bg: #c3d8ff; --footer: #a3bff0; --muted: #2b4172; --text: #0b1b3d; }
+html:not([data-theme="dark"]) .card { background-image: linear-gradient(160deg, #c3dbff 0%, #9ec3ff 100%); }
+html:not([data-theme="dark"]) .modal-box { background: #b3cdff; }
+html:not([data-theme="dark"]) input[type=text], html:not([data-theme="dark"]) input[type=number], html:not([data-theme="dark"]) textarea { background: #d3e3ff; border-color: #5b7fc0; }
+html:not([data-theme="dark"]) .count div, html:not([data-theme="dark"]) details, html:not([data-theme="dark"]) #guestList li { background: #c9dcff; }
+.bar { background: #8fb0e8; }
+
+/* ===== Header: profile look ===== */
+.header { background: linear-gradient(120deg, #031a4a, #0a3d9c, #0077ff, #00b4ff, #031a4a); background-size: 300% 300%; padding-top: 36px; }
+.avatar { display: block; width: 140px; height: 140px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover;
+  border: 4px solid #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.2), 0 0 30px rgba(0,180,255,.7); animation: ring 3s ease-in-out infinite; }
+@keyframes ring { 50% { box-shadow: 0 0 0 14px rgba(255,255,255,.08), 0 0 44px rgba(0,200,255,.9); } }
+.header h1 { font-size: 58px; font-weight: 800; margin: 0; }
+.header .sub { margin: 6px 0 14px; font-size: 22px; font-weight: 600; letter-spacing: 4px; color: #bfe6ff; }
+.header .hi { font-size: 28px; font-weight: bold; margin: 8px 0; }
+.header .school { display: inline-block; margin: 8px 0 14px; padding: 8px 18px; border-radius: 30px; font-size: 15px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.45); }
+@media screen and (max-width: 800px) { .header h1 { font-size: 36px; } .header .hi { font-size: 21px; } .header .sub { font-size: 16px; letter-spacing: 2px; } .avatar { width: 110px; height: 110px; } }
+
+/* ===== Footer: contact ===== */
+.footer { background: linear-gradient(135deg, #031a4a, #0a3d9c); color: #fff; padding: 36px 20px 24px; }
+.footer h2 { margin: 0 0 6px; font-size: 32px; }
+.foot-sub { margin: 0 0 22px; color: #bfe6ff; }
+.contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 18px; }
+.contact { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 12px; border-radius: 40px; color: #fff; text-decoration: none;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); transition: transform .25s, background .25s, box-shadow .25s; }
+a.contact:hover, .contact:hover { transform: translateY(-3px); background: rgba(255,255,255,.22); box-shadow: 0 0 20px rgba(0,180,255,.55); }
+.contact .ico { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: rgba(255,255,255,.18); flex: none; }
+.contact .icon { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.7); flex: none; }
+.foot-small { margin: 18px 0 0; font-size: 13px; color: #bfd3f5; }
+
+/* ===== Basketball + Roblox mini-games ===== */
+#bball, #obby { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 8px; border: 2px solid rgba(110,168,255,.65); box-shadow: 0 0 16px rgba(0,120,255,.3); }
+#bball { background: linear-gradient(#8fd0ff, #e3f3ff); }
+#obby { background: linear-gradient(#7ec8ff, #d9f0ff); cursor: pointer; }
+.meter { position: relative; height: 22px; max-width: 480px; margin: 12px 0 4px; border-radius: 12px; overflow: hidden; background: #d9534f; }
+.meter .zone { position: absolute; top: 0; bottom: 0; }
+.meter .yz { left: 30%; width: 40%; background: #ffc107; }
+.meter .gz { left: 40%; width: 20%; background: #2ecc71; }
+.meter .needle { position: absolute; top: 0; bottom: 0; left: 0; width: 5px; background: #0b1b3d; }
+</style>
+</head>
+
+<body>
+<div id="progress"></div>
+<div class="bg-anim" aria-hidden="true"></div>
+<div class="bg-shapes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div id="glow" aria-hidden="true"></div>
+
+<div class="header" id="top">
+  <img class="avatar" src="whoimi.jpg" data-ph="Aldrich" alt="Aldrich C. Afulugencia">
+  <h1>Getting to Know Me</h1>
+  <h2 class="sub">A Little About Myself</h2>
+  <p class="hi">Hi, I'm Aldrich C. Afulugencia.</p>
+  <p class="school">Laguna College of Business and Arts (LCBA)</p>
+  <p id="greeting">Welcome to my personal website!</p>
+  <p><span id="typed"></span><span class="cursor">&nbsp;</span></p>
+  <p id="clock"></p>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,40 L1440,80 L0,80 Z"/></svg>
+</div>
+
+<div class="topnav" id="nav">
+  <button type="button" id="menuBtn" aria-expanded="false">Menu</button>
+  <a href="#who">Who Am I?</a>
+  <a href="#family">My Family</a>
+  <a href="#friends">My Friends</a>
+  <a href="#circle">My Other Circle</a>
+  <a href="#hobbies">Hobbies</a>
+  <a href="#dreams">My Dreams</a>
+  <a href="#games">Favorite Games</a>
+  <a href="#lessons">Lessons Learned</a>
+  <a href="#gallery">Gallery</a>
+  <span class="spacer"></span>
+  <button type="button" id="themeBtn">Dark mode</button>
+</div>
+
+<div class="row">
+  <div class="leftcolumn">
+
+    <!-- 1. WHO AM I -->
+    <div class="card reveal" id="who">
+      <h2>Who Am I?</h2>
+      <h5>Name, age, and a little about me</h5>
+      <!-- Replace with: <img src="images/me.jpg" alt="Photo of me"> -->
+      <img class="pic" src="whoimi.jpg" data-ph="Who am I" alt="A photo of me">
+      <p><strong>Name:</strong> Aldrich C. Afulugencia<br>
+         <strong>Age:</strong> 16<br>
+         <strong>School:</strong> Laguna College of Business and Arts (LCBA)</p>
+      <p>I am a friendly 16-year-old student who loves basketball and coding. I enjoy learning new things, especially how websites and apps are made. I am close to my family, I value my friends, and I try to give my best in everything I do. I may still be learning, but I never stop trying. This website shows who I am and where I want to go.</p>
+    </div>
+
+    <!-- 2. MY FAMILY (click a card to flip it) -->
+    <div class="card reveal" id="family">
+      <h2>My Family</h2>
+      <h5>Click a card to flip it</h5>
+      <div class="flip-grid">
+        <button type="button" class="flip"><div class="flip-inner">
+          <div class="flip-face flip-front"><img src="Mom.jpg" data-ph="Mom" alt="Mom"><span>Mom</span></div>
+          <div class="flip-face flip-back">My mom is my biggest supporter. She cares for me, listens when I am stressed, and always reminds me to keep going. Her love gives me strength every day.</div></div></button>
+        <button type="button" class="flip"><div class="flip-inner">
+          <div class="flip-face flip-front"><img src="Dad.png" data-ph="Dad" alt="Dad"><span>Dad</span></div>
+          <div class="flip-face flip-back">My dad works hard for our family and teaches me to be responsible and patient. He is my role model, and I want to make him proud.</div></div></button>
+        <button type="button" class="flip"><div class="flip-inner">
+          <div class="flip-face flip-front"><img src="Bro.jpg" data-ph="Bro" alt="Bro"><span>Bro</span></div>
+          <div class="flip-face flip-back">My bro is my partner in everything, from games to jokes to late-night talks. He makes home fun, and I am thankful to have him.</div></div></button>
+      </div>
+    </div>
+
+    <!-- 3. MY FRIENDS (auto-playing slider) -->
+    <div class="card reveal" id="friends">
+      <h2>My Friends</h2>
+      <h5>Slideshow: memorable moments together</h5>
+      <div id="slider" aria-live="polite">
+        <div class="slide active"><div class="numtext">1 / 3</div><img class="lb" src="friend.jpg" data-ph="Friend moment 1" alt="Me and my friends together"><p>Good times with my friends: laughing, taking photos, and making memories we will never forget.</p></div>
+        <div class="slide"><div class="numtext">2 / 3</div><img class="lb" src="friend2.jpg" data-ph="Friend moment 2" alt="Me and my friends at dinner"><p>Dinner with my barkada. Every get-together makes our friendship stronger.</p></div>
+        <div class="slide"><div class="numtext">3 / 3</div><img class="lb" src="friend3.jpg" data-ph="Friend moment 3" alt="Me and my friends having fun"><p>No matter how busy school gets, we always find time for each other.</p></div>
+        <button type="button" class="arrow a-prev" id="arrPrev" aria-label="Previous slide">&#10094;</button>
+        <button type="button" class="arrow a-next" id="arrNext" aria-label="Next slide">&#10095;</button>
+      </div>
+      <div class="slider-controls">
+        <button id="prevBtn" type="button">Previous</button>
+        <button id="nextBtn" type="button">Next</button>
+        <button id="playBtn" type="button">Pause</button>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+
+    <!-- 4. MY OTHER CIRCLE -->
+    <div class="card reveal" id="circle">
+      <h2>My Other Circle / Relatives</h2>
+      <h5>My basketball organization and the people who shaped me</h5>
+      <div class="pics"><img class="pic" src="othercircle.jpg" data-ph="Other circle 1" alt="My basketball organization"><img class="pic" src="othercircle3.jpg" data-ph="Other circle 2" alt="My basketball organization"></div>
+      <ul>
+        <li><strong>My Basketball Organization:</strong> This is the group I belong to through basketball, and it feels like a second family to me. Being part of it taught me teamwork, discipline, and respect, and how to keep fighting for the team even when the game is hard. The friendships I made there make every practice and every game worth it.</li>
+        <li><strong>My Teammates and Coaches:</strong> My teammates push me to get better, and my coaches teach me to stay humble and work hard. They inspire me to keep improving, both on the court and in my studies.</li>
+      </ul>
+    </div>
+
+    <!-- 5. HOBBIES (tabs) -->
+    <div class="card reveal" id="hobbies">
+      <h2>Hobbies / Other Activities</h2>
+      <h5>Pick a tab: my two hobbies and my talent</h5>
+      <div class="tabs" role="tablist">
+        <button type="button" class="on" data-tab="0">Basketball</button>
+        <button type="button" data-tab="1">Gym</button>
+        <button type="button" data-tab="2">Billiards</button>
+      </div>
+      <div class="panel on"><img class="pic" src="Hobbies.jpg" data-ph="Hobby 1" alt="Me playing basketball"><p><strong>Hobby 1: Basketball.</strong> Basketball is my favorite sport. It teaches me teamwork, discipline, and how to keep going even when we are losing. Playing with my friends clears my mind after school and keeps me active and happy.</p></div>
+      <div class="panel"><img class="pic" src="hobbies2.jpg" data-ph="Hobby 2" alt="Me at the gym"><p><strong>Hobby 2: Gym.</strong> Going to the gym keeps my body strong and my mind focused. It is not only about getting stronger. It also teaches me discipline, consistency, and patience, because results only come when I keep showing up.</p></div>
+      <div class="panel"><img class="pic" src="Talent.jpg" data-ph="Talent" alt="Me playing billiards"><p><strong>Talent: Billiards.</strong> Billiards is my talent. It takes focus, a steady hand, and planning a few shots ahead. I enjoy the challenge of calculating angles and staying calm under pressure, which also helps me think logically when I code.</p></div>
+    </div>
+
+    <!-- 6. MY DREAMS (goal checklist) -->
+    <div class="card reveal" id="dreams">
+      <h2>My Dreams / Ambitions</h2>
+      <h5>Where I want to go</h5>
+      <img class="pic" src="DreamJob.webp" data-ph="Dream job" alt="Computer programming, my dream job">
+      <p><strong>Dream career:</strong> Computer Programming</p>
+      <p>My dream job is Computer Programming. I want to become a programmer who can build websites, apps, and software that help people solve real problems. Learning HTML, CSS, and JavaScript this term showed me how exciting it is to turn an idea into something that works on a screen. I plan to keep practicing every day, study hard, build more projects, and keep learning new languages and tools. My goal is to have a career I love and to use it to give my family a better life.</p>
+      <p><strong>My goal tracker</strong> (tick a goal when you reach it):</p>
+      <label class="goal"><input type="checkbox"><span>Finish my studies with good grades</span></label>
+      <label class="goal"><input type="checkbox"><span>Study programming and become a skilled developer</span></label>
+      <label class="goal"><input type="checkbox"><span>Build my first real website and app</span></label>
+      <div class="bar"><span id="goalBar">0%</span></div>
+    </div>
+
+    <!-- 7. FAVORITE GAMES (playable) -->
+    <div class="card reveal" id="games">
+      <h2>My Favorite Games</h2>
+      <h5>My top 3 favorite games. Play them below!</h5>
+      <ol class="rank">
+        <li><strong>Basketball</strong> (Entertainment): My favorite game and my favorite sport. It teaches me teamwork, discipline, and never giving up, and playing with my friends is the best way to relax.</li>
+        <li><strong>Tic-Tac-Toe</strong> (Educational and Entertainment): A simple game that makes me think ahead and plan my moves, like solving a small logic puzzle.</li>
+        <li><strong>Roblox</strong> (Entertainment): I enjoy exploring different worlds and playing online with friends. It also makes me curious about how games are made, which connects to my dream of becoming a programmer.</li>
+      </ol>
+      <hr>
+      <h3>Play now</h3>
+      <p>Basketball and Roblox cannot be played inside a webpage, so I made mini versions of them. Tic-Tac-Toe is the real thing!</p>
+      <div class="gtabs">
+        <button type="button" class="on" data-g="0">Basketball</button>
+        <button type="button" data-g="1">Tic-Tac-Toe</button>
+        <button type="button" data-g="2">Roblox Obby</button>
+        <button type="button" data-g="3">Memory Match (bonus)</button>
+        <button type="button" data-g="4">Guess the Number (bonus)</button>
+      </div>
+
+      <div class="gpanel on" id="pBask">
+        <p>Free throw challenge! Click <strong>Shoot</strong> (or press Space) when the needle is in the <strong>green</strong> zone. You get 10 shots. Score: <strong id="bScore">0</strong> / <strong id="bShots">0</strong> shots</p>
+        <canvas id="bball" width="480" height="300" aria-label="Basketball court"></canvas>
+        <div class="meter"><div class="zone yz"></div><div class="zone gz"></div><div class="needle" id="needle"></div></div>
+        <p id="bMsg" class="gmsg"></p>
+        <button type="button" id="bShoot" data-nofx>Shoot</button>
+        <button type="button" id="bReset">Restart</button>
+      </div>
+
+      <div class="gpanel">
+        <p>You are X. Get three in a row before the computer does.</p>
+        <div class="ttt" id="ttt"></div>
+        <p id="tttMsg" class="gmsg">Your turn.</p>
+        <button type="button" id="tttReset">New game</button>
+      </div>
+
+      <div class="gpanel" id="pObby">
+        <p>Obby run! Jump over the red lava blocks. Click <strong>Jump</strong>, click the game, or press Space. Score: <strong id="oScore">0</strong> | Best: <strong id="oBest">0</strong></p>
+        <canvas id="obby" width="480" height="200" aria-label="Obby jumping game"></canvas>
+        <p id="obbyMsg" class="gmsg">Press Jump to start.</p>
+        <button type="button" id="oJump" data-nofx>Jump</button>
+      </div>
+
+      <div class="gpanel">
+        <p>Flip two cards at a time and find all 6 pairs. Moves: <strong id="memMoves">0</strong></p>
+        <div class="memory" id="memory"></div>
+        <p id="memMsg" class="gmsg"></p>
+        <button type="button" id="memReset">Restart</button>
+      </div>
+
+      <div class="gpanel">
+        <p>I am thinking of a number from 1 to 20.</p>
+        <input type="number" id="guessInput" min="1" max="20" aria-label="Your guess" />
+        <button type="button" id="guessBtn">Guess</button>
+        <button type="button" id="resetBtn">New game</button>
+        <p id="guessMsg"></p>
+      </div>
+    </div>
+
+    <!-- 8. LESSONS LEARNED -->
+    <div class="card reveal" id="lessons">
+      <h2>Lessons Learned from Term 2</h2>
+      <h5>How confident I feel in each skill</h5>
+      <strong>HTML</strong><div class="bar"><span data-level="85">85%</span></div>
+      <strong>CSS</strong><div class="bar"><span data-level="75">75%</span></div>
+      <strong>JavaScript</strong><div class="bar"><span data-level="60">60%</span></div>
+      <ul>
+        <li><strong>HTML:</strong> I learned how to build the structure of a website using HTML. I now understand how to use headings, paragraphs, lists, links, images, and sections to organize content so that it is clear and easy to read. I also learned that good structure is the foundation of every webpage, because without it, the design and the interactive features have nothing to stand on.</li>
+        <li><strong>CSS:</strong> I learned how to style a website with CSS. I practiced using colors, fonts, spacing, borders, backgrounds, and layouts such as columns, and I learned how to make a page responsive with media queries so it looks good on computers, tablets, and mobile phones. CSS taught me that design is not just decoration. It makes a website pleasant and easy to use.</li>
+        <li><strong>JavaScript:</strong> I learned how to bring a website to life with JavaScript. I built buttons, pop-up messages, a slideshow, a lightbox, a guestbook, and even small games that react to what the visitor does. I learned about variables, functions, events, and conditions, and I saw how code can make decisions and respond in real time.</li>
+      </ul>
+      <p><strong>My biggest challenge:</strong> My biggest challenge was making the layout look good on every screen size and fixing JavaScript bugs that did not work the first time. At first, one small mistake could break a whole feature, and it was frustrating. I solved it by testing in the browser after every change, resizing the window, reading the errors, and fixing one problem at a time. Through this, I learned that patience and practice are the real secret of programming.</p>
+      <p><strong>How this term opened my mind:</strong> Before this term, coding looked confusing and difficult. Now I understand that every website I use is built from HTML, CSS, and JavaScript working together, and I can see how I can create things like that myself. Learning these three languages opened my mind to the world of coding and made me excited to learn more. It also taught me to be patient, to keep trying when something does not work, and to be proud of every small improvement. This website is proof of how much I have grown, and it is only the beginning of my journey as a programmer.</p>
+    </div>
+
+    <!-- PHOTO GALLERY (lightbox) -->
+    <div class="card reveal" id="gallery">
+      <h2>My Photo Gallery</h2>
+      <h5>Click a photo to enlarge it</h5>
+      <div class="gallery">
+        <img class="lb" src="gallery1.jpg" data-ph="Photo 1" alt="A memorable moment from my life, photo 1">
+        <img class="lb" src="gallery2.jpg" data-alt="galler2.jpg" data-ph="Photo 2" alt="A memorable moment from my life, photo 2">
+        <img class="lb" src="gallery3.jpg" data-ph="Photo 3" alt="A memorable moment from my life, photo 3">
+        <img class="lb" src="gallery4.jpg" data-ph="Photo 4" alt="A memorable moment from my life, photo 4">
+        <img class="lb" src="gallery5.jpg" data-ph="Photo 5" alt="A memorable moment from my life, photo 5">
+        <img class="lb" src="gallery6.jpg" data-ph="Photo 6" alt="A memorable moment from my life, photo 6">
+      </div>
+    </div>
+
+    <!-- ASK ME -->
+    <div class="card reveal" id="ask">
+      <h2>Ask Me Anything</h2>
+      <h5>Click a question to open the answer</h5>
+      <details><summary>What is your favorite subject?</summary><p>Right now, Computer Programming, because I can turn my ideas into something real that people can see and use.</p></details>
+      <details><summary>What do you do on weekends?</summary><p>I rest, spend time with my family, and hang out with my friends. Sometimes I also practice coding.</p></details>
+      <details><summary>What is your best memory this year?</summary><p>Spending time with the people I love, and finishing this website, which taught me a lot.</p></details>
+    </div>
+
+    <!-- Guestbook -->
+    <div class="card reveal" id="guestbook">
+      <h2>Guestbook</h2>
+      <h5>Leave a message for me</h5>
+      <input type="text" id="gName" placeholder="Your name" maxlength="30" aria-label="Your name" />
+      <textarea id="gMsg" rows="3" placeholder="Your message" maxlength="200" aria-label="Your message"></textarea>
+      <button type="button" id="gBtn">Post message</button>
+      <p id="formMsg"></p>
+      <ul id="guestList"></ul>
+    </div>
+
+  </div>
+
+  <div class="rightcolumn">
+    <div class="card reveal">
+      <h2>About Me</h2>
+      <img class="pic side" src="aboutme.jpg" data-ph="About me" alt="A photo of me">
+      <p>A friendly 16-year-old who loves basketball and coding.</p>
+      <button type="button" id="helloBtn">Say hello</button>
+    </div>
+    <div class="card reveal">
+      <h3>Quick Facts</h3>
+      <ul>
+        <li>I love basketball</li>
+        <li>I love coding</li>
+        <li>I'm 16</li>
+        <li>I'm friendly</li>
+        <li>I want to be successful someday</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Make It Yours</h3>
+      <p>Pick a color theme:</p>
+      <div class="swatches">
+        <button type="button" class="swatch" data-c="#1a73e8" data-c2="#7c4dff" style="background:#1a73e8" aria-label="Blue"></button>
+        <button type="button" class="swatch" data-c="#e91e63" data-c2="#ff9800" style="background:#e91e63" aria-label="Pink"></button>
+        <button type="button" class="swatch" data-c="#00a86b" data-c2="#00b8d4" style="background:#00a86b" aria-label="Green"></button>
+        <button type="button" class="swatch" data-c="#ff6f00" data-c2="#d50000" style="background:#ff6f00" aria-label="Orange"></button>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>Project Due In</h3>
+      <div class="count" id="count"><div><b>0</b>days</div><div><b>0</b>hrs</div><div><b>0</b>min</div><div><b>0</b>sec</div></div>
+    </div>
+    <div class="card reveal">
+      <h3>Random Fun Fact</h3>
+      <p id="funText">Press the button!</p>
+      <button type="button" id="funBtn">Tell me a fact</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <h2>Thanks for visiting!</h2>
+  <p class="foot-sub">Let's connect. You can reach me anytime.</p>
+  <div class="contacts">
+    <a class="contact" href="mailto:aldrichafulugencia@gmail.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>aldrichafulugencia@gmail.com</span></a>
+    <a class="contact" href="tel:09629446570"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>0962 944 6570</span></a>
+    <span class="contact"><img class="icon" src="fb.jpg" data-ph="FB" alt="Facebook"><span>Aldrich C. Afulugencia</span></span>
+    <span class="contact"><img class="icon" src="ig.jpg" data-ph="IG" alt="Instagram"><span>Mr. A</span></span>
+  </div>
+  <button type="button" id="partyBtn">Celebrate!</button>
+  <p class="foot-small">Aldrich C. Afulugencia | LCBA | Computer Programming, Term 2 | Clicks on this page so far: <strong id="clicks">0</strong></p>
+</div>
+
+<button type="button" id="toTop" aria-label="Back to top">Top</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close viewer">&times;</button>
+  <button type="button" class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous image">&#10094;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="Next image">&#10095;</button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">Hello, visitor!</h3>
+    <p>Thanks for stopping by my website. I hope you enjoyed getting to know me.</p>
+    <button type="button" id="closeBtn">Close</button>
+  </div>
+</div>
+
+<script>
+var $ = function (s, all) { return all ? document.querySelectorAll(s) : document.querySelector(s); };
+
+// Greeting + live clock
+function tick() {
+  var d = new Date(), h = d.getHours();
+  $("#greeting").textContent = (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + "! Welcome to my personal website.";
+  $("#clock").textContent = d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) + " | " + d.toLocaleTimeString();
+}
+tick(); setInterval(tick, 1000);
+
+// Typing effect (edit the phrases)
+var phrases = ["I am a student.", "I love learning to code.", "This is my story."];
+var pi = 0, ci = 0, deleting = false;
+function type() {
+  var word = phrases[pi];
+  $("#typed").textContent = word.slice(0, ci);
+  if (!deleting && ci === word.length) { deleting = true; return setTimeout(type, 1400); }
+  if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+  ci += deleting ? -1 : 1;
+  setTimeout(type, deleting ? 40 : 90);
+}
+type();
+
+// Dark mode (remembered between visits)
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  $("#themeBtn").textContent = t === "dark" ? "Light mode" : "Dark mode";
+  try { localStorage.setItem("theme", t); } catch (e) {}
+}
+var saved = "light";
+try { saved = localStorage.getItem("theme") || "light"; } catch (e) {}
+setTheme(saved);
+$("#themeBtn").onclick = function () {
+  setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+};
+
+// Mobile menu
+$("#menuBtn").onclick = function () {
+  var open = $("#nav").classList.toggle("open");
+  this.setAttribute("aria-expanded", open);
+};
+$("#nav a", true).forEach(function (a) { a.addEventListener("click", function () { $("#nav").classList.remove("open"); }); });
+
+// Scroll progress, back-to-top, active nav link
+var links = $("#nav a", true);
+var sections = Array.prototype.map.call(links, function (a) { return $(a.getAttribute("href")); });
+window.addEventListener("scroll", function () {
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  $("#progress").style.width = (window.scrollY / max * 100) + "%";
+  $("#toTop").classList.toggle("show", window.scrollY > 400);
+  var cur = 0;
+  sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+  links.forEach(function (a, i) { a.classList.toggle("active", i === cur && window.scrollY > 200); });
+});
+$("#toTop").onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+// Scroll reveal + animate skill bars
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("show");
+    e.target.querySelectorAll("[data-level]").forEach(function (b) { b.style.width = b.dataset.level + "%"; });
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+$(".reveal", true).forEach(function (el) { io.observe(el); });
+
+// Flip cards
+$(".flip", true).forEach(function (c) { c.onclick = function () { c.classList.toggle("flipped"); }; });
+
+// Slider: dots, autoplay, pause
+var slides = $(".slide", true), cur = 0, timer;
+slides.forEach(function (_, i) {
+  var d = document.createElement("button");
+  d.className = "dot"; d.type = "button"; d.setAttribute("aria-label", "Slide " + (i + 1));
+  d.onclick = function () { show(i); };
+  $("#dots").appendChild(d);
+});
+function show(n) {
+  slides[cur].classList.remove("active");
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add("active");
+  $(".dot", true).forEach(function (d, i) { d.classList.toggle("on", i === cur); });
+}
+show(0);
+$("#nextBtn").onclick = function () { show(cur + 1); };
+$("#prevBtn").onclick = function () { show(cur - 1); };
+function play() { timer = setInterval(function () { show(cur + 1); }, 4000); $("#playBtn").textContent = "Pause"; }
+$("#playBtn").onclick = function () { if (timer) { clearInterval(timer); timer = null; this.textContent = "Play"; } else play(); };
+play();
+
+// Hobby tabs
+$(".tabs button", true).forEach(function (b) {
+  b.onclick = function () {
+    $(".tabs button", true).forEach(function (x) { x.classList.toggle("on", x === b); });
+    $("#hobbies .panel", true).forEach(function (p, i) { p.classList.toggle("on", i === +b.dataset.tab); });
+  };
+});
+
+// Goal tracker
+var boxes = $(".goal input", true);
+boxes.forEach(function (b) {
+  b.onchange = function () {
+    var done = $(".goal input:checked", true).length, pct = Math.round(done / boxes.length * 100);
+    $("#goalBar").style.width = pct + "%";
+    $("#goalBar").textContent = pct + "%";
+    if (pct === 100) alert("You reached all your goals. Congratulations!");
+  };
+});
+
+// Guess the Number
+var secret = Math.floor(Math.random() * 20) + 1, tries = 0;
+$("#guessBtn").onclick = function () {
+  var msg = $("#guessMsg"), g = parseInt($("#guessInput").value, 10);
+  if (isNaN(g) || g < 1 || g > 20) { msg.textContent = "Enter a number from 1 to 20."; return; }
+  tries++;
+  if (g === secret) msg.textContent = "Correct! You got it in " + tries + (tries === 1 ? " try." : " tries.");
+  else {
+    msg.textContent = g < secret ? "Too low. Try again." : "Too high. Try again.";
+    msg.classList.remove("shake"); void msg.offsetWidth; msg.classList.add("shake");
+  }
+};
+$("#resetBtn").onclick = function () {
+  secret = Math.floor(Math.random() * 20) + 1; tries = 0;
+  $("#guessMsg").textContent = ""; $("#guessInput").value = "";
+};
+
+// Guestbook with validation
+$("#gBtn").onclick = function () {
+  var n = $("#gName").value.trim(), m = $("#gMsg").value.trim(), f = $("#formMsg");
+  if (!n || !m) { f.textContent = "Please fill in your name and message."; return; }
+  var li = document.createElement("li"), b = document.createElement("strong");
+  b.textContent = n; li.appendChild(b);
+  li.appendChild(document.createTextNode(": " + m));
+  $("#guestList").prepend(li);
+  $("#gName").value = ""; $("#gMsg").value = "";
+  f.textContent = "Thanks for your message!";
+};
+
+// Pop-up
+var modal = $("#modal");
+$("#helloBtn").onclick = function () { modal.classList.add("open"); };
+$("#closeBtn").onclick = function () { modal.classList.remove("open"); };
+modal.onclick = function (e) { if (e.target === modal) modal.classList.remove("open"); };
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.classList.remove("open"); });
+
+// Click counter
+var clicks = 0;
+document.addEventListener("click", function () { $("#clicks").textContent = ++clicks; });
+
+// ===== Extra interactivity =====
+var colors = ["#1a73e8", "#7c4dff", "#e91e8c", "#ffb300", "#00c853"];
+
+// Confetti burst
+function burst(x, y, n) {
+  for (var i = 0; i < n; i++) {
+    var p = document.createElement("i");
+    p.className = "bit";
+    p.style.left = x + "px"; p.style.top = y + "px"; p.style.background = colors[i % colors.length];
+    document.body.appendChild(p);
+    var a = Math.random() * 6.28, d = 40 + Math.random() * 100;
+    p.animate([
+      { transform: "translate(0,0) rotate(0) scale(1)", opacity: 1 },
+      { transform: "translate(" + Math.cos(a) * d + "px," + (Math.sin(a) * d + 60) + "px) rotate(360deg) scale(.3)", opacity: 0 }
+    ], { duration: 700 + Math.random() * 600, easing: "cubic-bezier(.2,.8,.4,1)" }).onfinish = p.remove.bind(p);
+  }
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("button");
+  if (!b || b.id === "partyBtn" || b.classList.contains("cell") || b.classList.contains("arrow") || b.hasAttribute("data-nofx") || b.closest("#lightbox")) return;
+  var r = b.getBoundingClientRect();
+  burst(e.detail ? e.clientX : r.left + r.width / 2, e.detail ? e.clientY : r.top + r.height / 2, 12);
+});
+$("#partyBtn").onclick = function () {
+  for (var i = 0; i < 8; i++) setTimeout(function () {
+    burst(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.6, 30);
+  }, i * 180);
+};
+
+// Cursor glow, sparkle trail, and card tilt (mouse devices only)
+var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (fine && !calm) {
+  var lastSpark = 0;
+  document.addEventListener("mousemove", function (e) {
+    var g = $("#glow");
+    g.style.opacity = 1;
+    g.style.transform = "translate(" + (e.clientX - 170) + "px," + (e.clientY - 170) + "px)";
+    var now = Date.now();
+    if (now - lastSpark > 45) {
+      lastSpark = now;
+      var s = document.createElement("i");
+      s.className = "spark";
+      s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+      s.style.background = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(s);
+      s.animate([{ opacity: .9, transform: "scale(1)" }, { opacity: 0, transform: "translateY(18px) scale(0)" }],
+        { duration: 700 }).onfinish = s.remove.bind(s);
+    }
+  });
+  $(".card", true).forEach(function (c) {
+    c.addEventListener("mouseenter", function () { c.style.transition = "transform .1s, box-shadow .3s"; });
+    c.addEventListener("mousemove", function (e) {
+      var r = c.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = "perspective(1000px) rotateX(" + (-y * 3) + "deg) rotateY(" + (x * 3) + "deg) translateY(-4px)";
+    });
+    c.addEventListener("mouseleave", function () { c.style.transform = ""; c.style.transition = ""; });
+  });
+}
+
+// Color theme swatches
+$(".swatch", true).forEach(function (b) {
+  b.onclick = function () {
+    document.documentElement.style.setProperty("--accent", b.dataset.c);
+    document.documentElement.style.setProperty("--accent2", b.dataset.c2);
+  };
+});
+
+// Countdown to the project deadline (December 5, 2026, 11:59 PM)
+var due = new Date(2026, 11, 5, 23, 59, 0);
+function countdown() {
+  var ms = due - new Date(), box = $("#count");
+  if (ms <= 0) { box.innerHTML = "<p>The deadline has passed.</p>"; return; }
+  var v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+  var u = ["days", "hrs", "min", "sec"];
+  box.innerHTML = v.map(function (n, i) { return "<div><b>" + n + "</b>" + u[i] + "</div>"; }).join("");
+}
+countdown(); setInterval(countdown, 1000);
+
+// Random fun facts (edit these)
+var facts = ["I built this whole website with HTML, CSS, and JavaScript.", "All the games on this page are written in JavaScript, and you can play them.", "The greeting at the top changes depending on the time of day.", "Try the Dark mode button or pick a new color theme on the side."];
+var lastFact = -1;
+$("#funBtn").onclick = function () {
+  var i;
+  do { i = Math.floor(Math.random() * facts.length); } while (i === lastFact && facts.length > 1);
+  lastFact = i;
+  $("#funText").textContent = facts[i];
+};
+
+// Accordion: only one answer open at a time
+$("#ask details", true).forEach(function (d) {
+  d.addEventListener("toggle", function () {
+    if (d.open) $("#ask details", true).forEach(function (o) { if (o !== d) o.open = false; });
+  });
+});
+
+// ===== Image fallback (grey placeholder until you add real photos) =====
+function phImg(t, c) {
+  return "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="' + c + '"/><text x="50%" y="50%" fill="#fff" font-family="Arial" font-size="38" text-anchor="middle" dominant-baseline="middle">' + t + '</text></svg>');
+}
+$("img[data-ph]", true).forEach(function (img, i) {
+  img.onerror = function () { if (this.dataset.alt && !this.dataset.tried) { this.dataset.tried = 1; this.src = this.dataset.alt; return; } this.onerror = null; this.src = phImg(this.dataset.ph, ["#1a73e8", "#7c4dff", "#e91e8c", "#ff9800", "#00a86b"][i % 5]); };
+  if (img.complete && img.naturalWidth === 0) img.onerror();
+});
+
+// ===== Slideshow arrows =====
+$("#arrPrev").onclick = function () { show(cur - 1); };
+$("#arrNext").onclick = function () { show(cur + 1); };
+
+// ===== Lightbox =====
+var lbImgs = Array.prototype.slice.call($("img.lb", true)), lbIdx = 0, lbBox = $("#lightbox");
+function lbShow(i) {
+  lbIdx = (i + lbImgs.length) % lbImgs.length;
+  var im = lbImgs[lbIdx];
+  $("#lbImg").src = im.src; $("#lbImg").alt = im.alt;
+  $("#lbCap").textContent = (lbIdx + 1) + " / " + lbImgs.length + ": " + im.alt;
+}
+lbImgs.forEach(function (im, i) {
+  im.tabIndex = 0; im.setAttribute("role", "button");
+  im.onclick = function () { lbShow(i); lbBox.classList.add("open"); };
+  im.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); im.onclick(); } };
+});
+$("#lbClose").onclick = function () { lbBox.classList.remove("open"); };
+$("#lbPrev").onclick = function () { lbShow(lbIdx - 1); };
+$("#lbNext").onclick = function () { lbShow(lbIdx + 1); };
+lbBox.onclick = function (e) { if (e.target === lbBox) lbBox.classList.remove("open"); };
+document.addEventListener("keydown", function (e) {
+  if (!lbBox.classList.contains("open")) return;
+  if (e.key === "Escape") lbBox.classList.remove("open");
+  if (e.key === "ArrowLeft") lbShow(lbIdx - 1);
+  if (e.key === "ArrowRight") lbShow(lbIdx + 1);
+});
+
+// ===== Game tabs =====
+$(".gtabs button", true).forEach(function (b) {
+  b.onclick = function () {
+    $(".gtabs button", true).forEach(function (x) { x.classList.toggle("on", x === b); });
+    $(".gpanel", true).forEach(function (p, i) { p.classList.toggle("on", i === +b.dataset.g); });
+  };
+});
+
+// ===== Memory Match =====
+var sym = ["\u2605", "\u2665", "\u2666", "\u2663", "\u25CF", "\u25B2"], flipped = [], moves = 0, found = 0, lock = false;
+function memStart() {
+  var board = $("#memory");
+  board.innerHTML = "";
+  var deck = sym.concat(sym).sort(function () { return Math.random() - .5; });
+  moves = 0; found = 0; flipped = []; lock = false;
+  $("#memMoves").textContent = 0; $("#memMsg").textContent = "";
+  deck.forEach(function (s) {
+    var c = document.createElement("button");
+    c.type = "button"; c.className = "cell mem"; c.dataset.s = s; c.setAttribute("aria-label", "Hidden card");
+    c.onclick = function () { memFlip(c); };
+    board.appendChild(c);
+  });
+}
+function memFlip(c) {
+  if (lock || c.classList.contains("up") || c.classList.contains("done")) return;
+  c.classList.add("up"); c.textContent = c.dataset.s; flipped.push(c);
+  if (flipped.length < 2) return;
+  moves++; $("#memMoves").textContent = moves;
+  var a = flipped[0], b = flipped[1];
+  if (a.dataset.s === b.dataset.s) {
+    a.classList.add("done"); b.classList.add("done"); flipped = []; found++;
+    if (found === sym.length) { $("#memMsg").textContent = "You won in " + moves + " moves!"; burst(window.innerWidth / 2, 250, 40); }
+  } else {
+    lock = true;
+    setTimeout(function () {
+      [a, b].forEach(function (x) { x.classList.remove("up"); x.textContent = ""; });
+      flipped = []; lock = false;
+    }, 800);
+  }
+}
+$("#memReset").onclick = memStart;
+memStart();
+
+// ===== Tic-Tac-Toe (you are X, computer is O) =====
+var tb, tOver, tBusy, lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function winner(b) {
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i];
+    if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return b[l[0]];
+  }
+  return b.indexOf("") === -1 ? "draw" : null;
+}
+function tttDraw() { $("#ttt .cell", true).forEach(function (c, i) { c.textContent = tb[i]; }); }
+function tttStart() {
+  tb = ["","","","","","","","",""]; tOver = false; tBusy = false;
+  var box = $("#ttt"); box.innerHTML = "";
+  for (var i = 0; i < 9; i++) (function (i) {
+    var c = document.createElement("button");
+    c.type = "button"; c.className = "cell"; c.setAttribute("aria-label", "Square " + (i + 1));
+    c.onclick = function () { tttMove(i); };
+    box.appendChild(c);
+  })(i);
+  $("#tttMsg").textContent = "Your turn.";
+}
+function tttEnd() {
+  var w = winner(tb);
+  if (!w) return false;
+  tOver = true;
+  $("#tttMsg").textContent = w === "X" ? "You win!" : w === "O" ? "The computer wins." : "It's a draw.";
+  if (w === "X") burst(window.innerWidth / 2, 300, 30);
+  return true;
+}
+function tttAI() {
+  function find(p) {
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i], v = [tb[l[0]], tb[l[1]], tb[l[2]]];
+      if (v.filter(function (x) { return x === p; }).length === 2 && v.indexOf("") > -1) return l[v.indexOf("")];
+    }
+    return -1;
+  }
+  var m = find("O");
+  if (m < 0) m = find("X");
+  if (m < 0 && !tb[4]) m = 4;
+  if (m < 0) {
+    var e = [];
+    tb.forEach(function (x, i) { if (!x) e.push(i); });
+    m = e[Math.floor(Math.random() * e.length)];
+  }
+  return m;
+}
+function tttMove(i) {
+  if (tOver || tBusy || tb[i]) return;
+  tb[i] = "X"; tttDraw();
+  if (tttEnd()) return;
+  tBusy = true;
+  setTimeout(function () { tb[tttAI()] = "O"; tttDraw(); tBusy = false; tttEnd(); }, 350);
+}
+$("#tttReset").onclick = tttStart;
+tttStart();
+
+// ===== Basketball free throws =====
+var bc = $("#bball"), bx = bc.getContext("2d"), bScore = 0, bShots = 0, bMeter = 0, bDir = 1, bBusy = false;
+function bDraw(ball) {
+  bx.clearRect(0, 0, 480, 300);
+  bx.fillStyle = "#c97b3c"; bx.fillRect(0, 262, 480, 38);
+  bx.fillStyle = "#777"; bx.fillRect(432, 120, 6, 142);
+  bx.fillStyle = "#fff"; bx.fillRect(414, 62, 10, 90);
+  bx.strokeStyle = "#ff5a1f"; bx.lineWidth = 5; bx.beginPath(); bx.moveTo(344, 135); bx.lineTo(414, 135); bx.stroke();
+  bx.strokeStyle = "#fff"; bx.lineWidth = 1.5;
+  for (var i = 0; i < 5; i++) { bx.beginPath(); bx.moveTo(348 + i * 14, 136); bx.lineTo(356 + i * 11, 166); bx.stroke(); }
+  var b = ball || { x: 70, y: 240 };
+  bx.fillStyle = "#f28a1a"; bx.beginPath(); bx.arc(b.x, b.y, 17, 0, 6.283); bx.fill();
+  bx.strokeStyle = "#222"; bx.lineWidth = 2; bx.stroke();
+  bx.beginPath(); bx.moveTo(b.x - 17, b.y); bx.lineTo(b.x + 17, b.y); bx.moveTo(b.x, b.y - 17); bx.lineTo(b.x, b.y + 17); bx.stroke();
+}
+function bLoop() {
+  if (!bBusy && bShots < 10) {
+    bMeter += bDir * 0.013;
+    if (bMeter >= 1) { bMeter = 1; bDir = -1; }
+    if (bMeter <= 0) { bMeter = 0; bDir = 1; }
+  }
+  $("#needle").style.left = "calc(" + bMeter * 100 + "% - " + bMeter * 5 + "px)";
+  requestAnimationFrame(bLoop);
+}
+function bShoot() {
+  if (bBusy || bShots >= 10) return;
+  bBusy = true; bShots++;
+  var m = bMeter, made = (m > .4 && m < .6) || (m > .3 && m < .7 && Math.random() < .4);
+  var tx = made ? 379 : (m < .5 ? 300 : 450), ty = made ? 150 : 255, t0 = null;
+  function step(ts) {
+    if (!t0) t0 = ts;
+    var t = Math.min((ts - t0) / 900, 1);
+    bDraw({ x: 70 + (tx - 70) * t, y: 240 + (ty - 240) * t - 440 * t * (1 - t) });
+    if (t < 1) return requestAnimationFrame(step);
+    if (!made) return bDone(false);
+    var d0 = null;
+    (function drop(ts2) {
+      if (!d0) d0 = ts2;
+      var k = Math.min((ts2 - d0) / 250, 1);
+      bDraw({ x: 379, y: 150 + 100 * k });
+      if (k < 1) requestAnimationFrame(drop); else bDone(true);
+    })(performance.now());
+  }
+  requestAnimationFrame(step);
+}
+function bDone(made) {
+  if (made) bScore++;
+  bBusy = false;
+  $("#bScore").textContent = bScore; $("#bShots").textContent = bShots;
+  var msg = $("#bMsg");
+  if (bShots >= 10) {
+    msg.textContent = "Game over! You made " + bScore + " out of 10 shots." + (bScore >= 7 ? " Great shooting!" : " Press Restart to try again.");
+    if (bScore >= 7) burst(window.innerWidth / 2, 300, 40);
+  } else msg.textContent = made ? "Swish! Nice shot." : "Missed! Wait for the green zone.";
+  bDraw();
+}
+$("#bShoot").onclick = bShoot;
+$("#bReset").onclick = function () { bScore = 0; bShots = 0; bBusy = false; $("#bScore").textContent = 0; $("#bShots").textContent = 0; $("#bMsg").textContent = ""; bDraw(); };
+bDraw(); bLoop();
+
+// ===== Roblox-style obby runner =====
+var oc = $("#obby"), ox = oc.getContext("2d"), oRun = false, oScore = 0, oBest = 0, oSpeed = 4, oLast = 0, oSpawn = 0, op, obs = [];
+function oDraw() {
+  ox.clearRect(0, 0, 480, 200);
+  ox.fillStyle = "#5bbf5b"; ox.fillRect(0, 180, 480, 20);
+  ox.fillStyle = "#3f9b3f"; ox.fillRect(0, 180, 480, 4);
+  obs.forEach(function (o) {
+    ox.fillStyle = "#e53935"; ox.fillRect(o.x, 180 - o.h, o.w, o.h);
+    ox.fillStyle = "#ff8a80"; ox.fillRect(o.x, 180 - o.h, o.w, 5);
+  });
+  var q = op || { x: 50, y: 150 };
+  ox.fillStyle = "#1e88e5"; ox.fillRect(q.x, q.y + 12, 30, 18);
+  ox.fillStyle = "#ffd54f"; ox.fillRect(q.x + 3, q.y, 24, 14);
+  ox.fillStyle = "#222"; ox.fillRect(q.x + 9, q.y + 5, 3, 3); ox.fillRect(q.x + 18, q.y + 5, 3, 3);
+}
+function oStart() {
+  op = { x: 50, y: 150, vy: 0, on: true }; obs = []; oScore = 0; oSpeed = 4; oSpawn = 40; oRun = true; oLast = performance.now();
+  $("#obbyMsg").textContent = "Go! Jump over the lava.";
+  requestAnimationFrame(oLoop);
+}
+function oJump() {
+  if (!oRun) { oStart(); return; }
+  if (op.on) { op.vy = -12.5; op.on = false; }
+}
+function oLoop(ts) {
+  if (!oRun) return;
+  var dt = Math.min((ts - oLast) / 16.67 || 1, 3); oLast = ts;
+  op.vy += 0.7 * dt; op.y += op.vy * dt;
+  if (op.y >= 150) { op.y = 150; op.vy = 0; op.on = true; }
+  oSpawn -= dt;
+  if (oSpawn <= 0) { obs.push({ x: 480, w: 22 + Math.random() * 18, h: 26 + Math.random() * 24 }); oSpawn = 60 + Math.random() * 50 - oSpeed * 2; }
+  for (var i = obs.length - 1; i >= 0; i--) {
+    var o = obs[i]; o.x -= oSpeed * dt;
+    if (o.x + o.w < 0) { obs.splice(i, 1); continue; }
+    if (op.x + 26 > o.x + 4 && op.x + 4 < o.x + o.w && op.y + 30 > 180 - o.h + 4) {
+      oRun = false;
+      oBest = Math.max(oBest, Math.floor(oScore));
+      $("#oBest").textContent = oBest;
+      $("#obbyMsg").textContent = "Game over! You scored " + Math.floor(oScore) + ". Press Jump to try again.";
+      oDraw(); return;
+    }
+  }
+  oScore += dt * 0.1; oSpeed = Math.min(4 + oScore / 60, 8);
+  $("#oScore").textContent = Math.floor(oScore);
+  oDraw();
+  requestAnimationFrame(oLoop);
+}
+$("#oJump").onclick = oJump;
+oc.onclick = oJump;
+oDraw();
+
+// Space bar controls for the active game
+document.addEventListener("keydown", function (e) {
+  if (e.code !== "Space" && e.code !== "ArrowUp") return;
+  var t = e.target.tagName;
+  if (t === "INPUT" || t === "TEXTAREA") return;
+  if ($("#pBask").classList.contains("on")) { e.preventDefault(); bShoot(); }
+  else if ($("#pObby").classList.contains("on")) { e.preventDefault(); oJump(); }
+});
+</script>
+
+</body>
+</html>
